@@ -34,3 +34,9 @@ npm run build    # gera dist/index.html (arquivo único, autocontido)
 - Serviços, durações e preços: `src/lib/data.js` (`SERVICES`) — valores ilustrativos.
 - Depoimentos: `REVIEWS` em `src/lib/data.js` — exemplos; trocar por avaliações reais do Google.
 - Atendimentos simultâneos por horário: `CAPACITY` (padrão 2).
+
+## Fotos e vídeos
+
+`public/media` traz fotos e vídeos ilustrativos (banco gratuito Unsplash, licença Unsplash; os vídeos foram montados a partir dessas fotos).
+Para usar as fotos reais do salão, substitua os arquivos mantendo os nomes. Ao publicar, envie a pasta `dist/` inteira (`index.html` + `media/`).
+Guia de tokens e componentes: `DESIGN-SYSTEM.md`.

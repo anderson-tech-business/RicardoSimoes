@@ -4,6 +4,8 @@ import { useStore, daySlots } from '../lib/store.jsx';
 import { openDaysFrom, todaySP, minToHHMM, relativeDayLabel, money, durationLabel } from '../lib/time.js';
 import { waLink } from '../lib/calendar.js';
 import { Icon, Stars, WhatsAppIcon, GoogleG } from '../lib/ui.jsx';
+import { VIDEOS } from '../lib/media.js';
+import AutoVideo from './AutoVideo.jsx';
 
 const FEATURED = 'corte-fem';
 
@@ -70,7 +72,14 @@ export default function Hero({ onBook }) {
           </ul>
         </div>
 
-        <aside className="hero-card intro" style={{ '--i': 6 }} aria-label="Próximos horários livres">
+        <div className="hero-visual intro" style={{ '--i': 6 }}>
+          <div className="hero-frame">
+            <AutoVideo className="hero-video" src={VIDEOS.hero.src} poster={VIDEOS.hero.poster} label="Profissionais finalizando cabelos em um salão" />
+            <span className="hero-frame-tag">
+              <Icon name="scissors" size={14} /> Corte · Cor · Tratamento
+            </span>
+          </div>
+        <aside className="hero-card" aria-label="Próximos horários livres">
           <div className="hc-head">
             <span className="live-dot" aria-hidden="true" /> Agenda ao vivo
           </div>
@@ -94,6 +103,7 @@ export default function Hero({ onBook }) {
             <Icon name="calendar" size={14} /> Confirmação na hora + evento na agenda do celular
           </p>
         </aside>
+        </div>
       </div>
     </section>
   );

@@ -28,6 +28,8 @@ export default function Navbar({ mode, onMode, onBook }) {
         {mode === 'cliente' && (
           <nav className="nav-links" aria-label="Seções">
             <a href="#servicos">Serviços</a>
+            <a href="#galeria">Inspirações</a>
+            <a href="#salao">O Salão</a>
             <a href="#avaliacoes">Avaliações</a>
             <a href="#localizacao">Localização</a>
           </nav>

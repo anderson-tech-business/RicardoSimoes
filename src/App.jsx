@@ -6,6 +6,8 @@ import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
 import Booking from './components/Booking.jsx';
 import Reviews from './components/Reviews.jsx';
+import Gallery from './components/Gallery.jsx';
+import Ambiente from './components/Ambiente.jsx';
 import Location from './components/Location.jsx';
 import Footer from './components/Footer.jsx';
 import Dashboard from './components/Dashboard.jsx';
@@ -65,7 +67,9 @@ export default function App() {
           <>
             <Hero onBook={goBook} />
             <Services onBook={goBook} />
+            <Gallery onBook={goBook} />
             <Booking preset={preset} onOpenPanel={() => switchMode('painel')} />
+            <Ambiente />
             <Reviews />
             <Location />
           </>
