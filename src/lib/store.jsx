@@ -1,10 +1,10 @@
 // Estado compartilhado entre Visão Cliente e Painel do Salão, persistido em localStorage
 // e sincronizado entre abas (evento "storage"), para a demo parecer um sistema real e integrado.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { SERVICES, SAMPLE_CLIENTS, serviceById, OPEN_MIN, CLOSE_MIN, SLOT_STEP, CAPACITY } from './data.js';
-import { todaySP, nowMinutesSP, weekStart, addDays, isOpenDay, minToHHMM } from './time.js';
+import { SERVICES, SAMPLE_CLIENTS, serviceById, CLOSE_MIN, SLOT_STEP, CAPACITY } from './data.js';
+import { todaySP, nowMinutesSP, weekStart, addDays, isOpenDay, openMin, minToHHMM } from './time.js';
 
-const STORAGE_KEY = 'rs-salon-demo:v1';
+const STORAGE_KEY = 'rs-salon-demo:v2';
 
 // ---------- Disponibilidade ----------
 
@@ -35,7 +35,7 @@ export function daySlots(state, date, duration, { includePast = false } = {}) {
   const dayAppts = activeOn(state.appointments, date);
   const blocked = new Set(state.blocks);
   const out = [];
-  for (let t = OPEN_MIN; t + duration <= CLOSE_MIN; t += SLOT_STEP) {
+  for (let t = openMin(date); t + duration <= CLOSE_MIN; t += SLOT_STEP) {
     let status = 'livre';
     if (date < today || (date === today && t <= nowMin + 30)) status = 'passado';
     else {
@@ -114,9 +114,10 @@ function seedAppointments(week) {
     while (placed < target && attempts < 120) {
       attempts++;
       const service = pickWeighted(rand);
-      const steps = (CLOSE_MIN - OPEN_MIN - service.duration) / SLOT_STEP;
+      const dayOpen = openMin(date);
+      const steps = (CLOSE_MIN - dayOpen - service.duration) / SLOT_STEP;
       if (steps < 0) continue;
-      const start = OPEN_MIN + Math.floor(rand() * (steps + 1)) * SLOT_STEP;
+      const start = dayOpen + Math.floor(rand() * (steps + 1)) * SLOT_STEP;
       const dayAppts = list.filter((a) => a.date === date);
       let fits = true;
       for (let m = start; m < start + service.duration; m += SLOT_STEP) {

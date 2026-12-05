@@ -10,6 +10,7 @@ import Location from './components/Location.jsx';
 import Footer from './components/Footer.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import Toast from './components/Toast.jsx';
+import MobileBar from './components/MobileBar.jsx';
 
 const readMode = () => (new URLSearchParams(window.location.search).get('modo') === 'painel' ? 'painel' : 'cliente');
 
@@ -73,6 +74,7 @@ export default function App() {
         )}
       </main>
       <Footer mode={mode} onMode={switchMode} onBook={() => goBook()} />
+      {mode === 'cliente' && <MobileBar onBook={() => goBook()} />}
       {toast && mode === 'cliente' && (
         <Toast
           onClose={() => setToast(null)}

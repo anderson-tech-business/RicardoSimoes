@@ -1,5 +1,5 @@
 // Utilitários de data/hora sempre no fuso de São Paulo, usando strings 'AAAA-MM-DD' e minutos desde 00h.
-import { SALON, OPEN_WEEKDAYS } from './data.js';
+import { SALON, OPEN_WEEKDAYS, OPEN_MIN, OPEN_MIN_WEEKDAY } from './data.js';
 
 const TZ = SALON.timeZone;
 
@@ -30,6 +30,8 @@ export function addDays(ymd, n) {
 
 export const weekday = (ymd) => toUTCNoon(ymd).getUTCDay();
 export const isOpenDay = (ymd) => OPEN_WEEKDAYS.includes(weekday(ymd));
+// Minuto de abertura do dia (sábado abre mais cedo).
+export const openMin = (ymd) => (weekday(ymd) === 6 ? OPEN_MIN : OPEN_MIN_WEEKDAY);
 
 // Segunda-feira da semana da data informada.
 export function weekStart(ymd) {

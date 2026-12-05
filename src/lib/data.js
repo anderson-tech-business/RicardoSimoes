@@ -13,7 +13,8 @@ export const SALON = {
   whatsappNumber: '5511994184799',
   rating: 4.9,
   reviews: 785,
-  hoursLabel: 'Terça a Sábado, 09h às 19h',
+  hoursLabel: 'Terça a sexta, 09h30 às 19h · Sábado, 09h às 19h',
+  since: 2009,
   timeZone: 'America/Sao_Paulo',
 };
 
@@ -21,9 +22,10 @@ export const MAPS_QUERY = encodeURIComponent(`${SALON.name}, ${SALON.fullAddress
 export const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`;
 export const MAPS_EMBED = `https://www.google.com/maps?q=${MAPS_QUERY}&output=embed`;
 
-// Agenda: funcionamento de terça (2) a sábado (6), 09h às 19h, grade de 30 min.
+// Agenda (horário publicado no Google): terça a sexta 09h30–19h, sábado 09h–19h; grade de 30 min.
 export const OPEN_WEEKDAYS = [2, 3, 4, 5, 6];
-export const OPEN_MIN = 9 * 60;
+export const OPEN_MIN = 9 * 60; // abertura aos sábados
+export const OPEN_MIN_WEEKDAY = 9 * 60 + 30; // abertura de terça a sexta
 export const CLOSE_MIN = 19 * 60;
 export const SLOT_STEP = 30;
 // Atendimentos simultâneos possíveis (profissionais/cadeiras disponíveis por horário).

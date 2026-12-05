@@ -24,6 +24,11 @@ npm run build    # gera dist/index.html (arquivo único, autocontido)
 
 `dist/index.html` pode ser aberto direto no navegador ou publicado em qualquer hospedagem estática (Vercel, Netlify, GitHub Pages).
 
+## Dados confirmados na pesquisa
+
+- Endereço, WhatsApp, nota 4,9 / 785 avaliações: base de prospecção (linha 55).
+- Horário publicado: terça a sexta 09h30–19h, sábado 09h–19h; salão ativo desde 2009 (CNPJ).
+
 ## Ajustes antes de apresentar
 
 - Serviços, durações e preços: `src/lib/data.js` (`SERVICES`) — valores ilustrativos.

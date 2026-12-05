@@ -27,7 +27,7 @@ export default function Hero({ onBook }) {
     <section className="hero" id="topo">
       <div className="container hero-grid">
         <div className="hero-copy reveal">
-          <p className="eyebrow">Salão de beleza · Centro de Mogi das Cruzes</p>
+          <p className="eyebrow">Desde {SALON.since} · Centro de Mogi das Cruzes</p>
           <h1>
             Referência em cabelo no coração de <em>Mogi das Cruzes</em>.
           </h1>
@@ -59,7 +59,7 @@ export default function Hero({ onBook }) {
 
           <ul className="hero-points">
             <li>
-              <Icon name="clock" size={16} /> Terça a sábado, 09h às 19h
+              <Icon name="clock" size={16} /> Ter. a sex. 09h30–19h · Sáb. 09h–19h
             </li>
             <li>
               <Icon name="bell" size={16} /> Lembrete automático 2h antes
@@ -87,7 +87,7 @@ export default function Hero({ onBook }) {
               </button>
             ))}
           </div>
-          <button className="btn btn-gold btn-block" onClick={() => onBook()}>
+          <button className="btn btn-outline btn-block" onClick={() => onBook()}>
             Ver todos os serviços e horários
           </button>
           <p className="hc-foot">

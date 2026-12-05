@@ -4,7 +4,7 @@ import { Icon, WhatsAppIcon } from '../lib/ui.jsx';
 
 const HOURS = [
   ['Segunda', 'Fechado'],
-  ['Terça a Sexta', '09h às 19h'],
+  ['Terça a Sexta', '09h30 às 19h'],
   ['Sábado', '09h às 19h'],
   ['Domingo', 'Fechado'],
 ];

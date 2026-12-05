@@ -7,11 +7,11 @@
   --bg-alt: #f3efe8;
   --ink: #1c1917;
   --ink-2: #44403c;
-  --muted: #78716c;
+  --muted: #69625c;
   --line: #e7e1d8;
   --line-2: #d9d1c5;
   --gold: #b8955a;
-  --gold-dark: #8f6f3b;
+  --gold-dark: #7a5a26; /* texto e botões dourados (contraste AA) */
   --gold-soft: #f2e9da;
   --card: #ffffff;
   --green: #2f6b4f;
@@ -19,7 +19,7 @@
   --red: #a2463b;
   --red-soft: #f6e6e3;
   --blue-soft: #ecebe6;
-  --wa: #1f8f55;
+  --wa: #187a47;
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px -12px rgba(28, 25, 23, 0.12);
@@ -79,6 +79,7 @@ h3 {
   letter-spacing: -0.01em;
   margin: 0;
   font-variant-numeric: lining-nums;
+  text-wrap: balance;
 }
 .kpi-value,
 .sc-price,
@@ -190,11 +191,11 @@ p {
   box-shadow: var(--shadow);
 }
 .btn-gold {
-  background: var(--gold);
+  background: var(--gold-dark);
   color: #fff;
 }
 .btn-gold:hover:not(:disabled) {
-  background: var(--gold-dark);
+  background: #66491c;
 }
 .btn-outline {
   background: var(--card);
@@ -222,7 +223,7 @@ p {
   color: #fff;
 }
 .btn-whatsapp:hover {
-  background: #187547;
+  background: #126639;
 }
 .link-btn {
   color: var(--gold-dark);
@@ -316,6 +317,9 @@ p {
   gap: 28px;
 }
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
@@ -899,12 +903,12 @@ p {
   border-color: var(--gold);
 }
 .slot.selected {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
   color: #fff;
 }
 .slot.unavailable {
-  color: #b8b1a9;
+  color: #8f8882;
   background: var(--bg);
   text-decoration: line-through;
   border-style: dashed;
@@ -1243,10 +1247,14 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 0;
   font-size: 0.9rem;
 }
-.footer-links a {
+.footer-links a,
+.footer-links .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
 }
 .footer-links a:hover,
@@ -1895,5 +1903,55 @@ p {
   .mode-switch button {
     padding: 0 9px;
     font-size: 0.76rem;
+  }
+}
+
+/* ---------- Barra fixa de agendamento (celular) ---------- */
+.mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(250, 248, 245, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  transition: transform 0.3s ease-out;
+}
+.mobile-bar.is-hidden {
+  transform: translateY(110%);
+}
+.mobile-bar .btn-dark {
+  flex: 1;
+}
+.mobile-bar .btn-whatsapp {
+  width: 48px;
+  padding: 0;
+  flex-shrink: 0;
+}
+body.has-mobile-bar {
+  padding-bottom: 72px;
+}
+body.has-mobile-bar .toast {
+  bottom: 84px;
+}
+@media (min-width: 1024px) {
+  .mobile-bar {
+    display: none;
+  }
+  body.has-mobile-bar {
+    padding-bottom: 0;
+  }
+  body.has-mobile-bar .toast {
+    bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bar {
+    transition: none;
   }
 }

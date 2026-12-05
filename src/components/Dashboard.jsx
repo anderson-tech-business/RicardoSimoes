@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { SALON, CATEGORIES, SERVICES, serviceById, OPEN_MIN, CLOSE_MIN, SLOT_STEP, CAPACITY } from '../lib/data.js';
+import { SALON, CATEGORIES, SERVICES, serviceById, CLOSE_MIN, SLOT_STEP, CAPACITY } from '../lib/data.js';
 import { useStore, blockKey, isSlotFree } from '../lib/store.jsx';
 import {
   todaySP,
@@ -8,6 +8,7 @@ import {
   weekStart,
   addDays,
   isOpenDay,
+  openMin,
   openDaysFrom,
   minToHHMM,
   longDate,
@@ -33,7 +34,6 @@ const FILTERS = [
 ];
 
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const DAY_MINUTES = CLOSE_MIN - OPEN_MIN;
 const sumPrice = (list) => list.reduce((acc, a) => acc + serviceById(a.serviceId).price, 0);
 const active = (a) => a.status !== 'cancelado';
 const byTime = (a, b) => (a.date === b.date ? a.start - b.start : a.date < b.date ? -1 : 1);
@@ -110,7 +110,7 @@ export default function Dashboard({ onOpenClient }) {
     const weekActive = appts.filter((a) => a.date >= week && a.date <= weekEnd && active(a));
     const bookedMin = dayActive.reduce((acc, a) => acc + serviceById(a.serviceId).duration, 0);
     const blockedSlots = state.blocks.filter((b) => b.startsWith(refDay)).length;
-    const capacityMin = Math.max(1, (DAY_MINUTES - blockedSlots * SLOT_STEP) * CAPACITY);
+    const capacityMin = Math.max(1, (CLOSE_MIN - openMin(refDay) - blockedSlots * SLOT_STEP) * CAPACITY);
     const future = appts.filter(
       (a) => a.status === 'confirmado' && (a.date > today || (a.date === today && a.start > nowMin))
     );
@@ -189,7 +189,7 @@ export default function Dashboard({ onOpenClient }) {
   const blockGrid = useMemo(() => {
     const out = [];
     const dayAppts = appts.filter((a) => a.date === blockDay && active(a));
-    for (let t = OPEN_MIN; t < CLOSE_MIN; t += SLOT_STEP) {
+    for (let t = openMin(blockDay); t < CLOSE_MIN; t += SLOT_STEP) {
       const load = dayAppts.filter((a) => a.start <= t && t < a.start + serviceById(a.serviceId).duration).length;
       out.push({
         start: t,
@@ -242,7 +242,7 @@ export default function Dashboard({ onOpenClient }) {
             sub={`${kpi.dayDone} concluídos · ${kpi.dayOnline} marcados pelo site`}
           />
           <Kpi icon="chart" label="Faturamento previsto" value={money(kpi.dayRevenue)} sub={`Semana: ${money(kpi.weekRevenue)} em ${kpi.weekCount} atendimentos`} />
-          <Kpi icon="clock" label="Taxa de ocupação" value={`${kpi.occupancy}%`} sub={`${CAPACITY} profissionais · 09h às 19h`}>
+          <Kpi icon="clock" label="Taxa de ocupação" value={`${kpi.occupancy}%`} sub={`${CAPACITY} profissionais · ${minToHHMM(openMin(refDay)).replace(':', 'h')} às 19h`}>
             <div className="meter" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={kpi.occupancy} aria-label="Ocupação do dia">
               <div style={{ width: `${kpi.occupancy}%` }} />
             </div>
