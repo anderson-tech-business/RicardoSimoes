@@ -67,7 +67,7 @@ const paths = {
 export function Icon({ name, size = 18, className = '', filled = false }) {
   return (
     <svg
-      className={`icon ${className}`}
+      className={`icon icon-${name} ${className}`}
       width={size}
       height={size}
       viewBox="0 0 24 24"

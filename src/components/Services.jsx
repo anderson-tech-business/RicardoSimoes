@@ -34,7 +34,7 @@ export default function Services({ onBook }) {
 
         <div className="service-list" id="painel-servicos" role="tabpanel" aria-labelledby={`tab-${cat}`} key={cat}>
           {items.map((s, i) => (
-            <article className="service-card fade-in" style={{ animationDelay: `${i * 50}ms` }} key={s.id}>
+            <article className="service-card fade-in" style={{ '--i': i }} key={s.id}>
               <div className="sc-main">
                 <h3>{s.name}</h3>
                 <p>{s.desc}</p>

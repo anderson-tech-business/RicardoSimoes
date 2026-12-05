@@ -379,6 +379,7 @@ p {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 500ms ease-out, transform 500ms ease-out;
+  transition-delay: calc(var(--i, 0) * 80ms);
   will-change: opacity, transform;
 }
 .reveal.is-visible {
@@ -387,6 +388,7 @@ p {
 }
 .fade-in {
   animation: fadeUp 400ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 50ms);
 }
 @keyframes fadeUp {
   from {
@@ -1411,7 +1413,9 @@ p {
   height: 100%;
   background: var(--gold);
   border-radius: 999px;
-  transition: width 0.5s ease-out;
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 .dash-grid {
   display: grid;
@@ -1687,7 +1691,9 @@ p {
   height: 100%;
   background: var(--gold);
   border-radius: 999px;
-  transition: width 0.5s ease-out;
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 .block-grid {
   display: grid;
@@ -1953,5 +1959,123 @@ body.has-mobile-bar .toast {
 @media (prefers-reduced-motion: reduce) {
   .mobile-bar {
     transition: none;
+  }
+}
+
+/* =========================================================
+   Movimento (sutil: só transform/opacity, sem parallax)
+   ========================================================= */
+@keyframes growX {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes popIn {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes viewFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Topo: entrada escalonada no carregamento */
+.intro {
+  animation: fadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(80ms + var(--i, 0) * 90ms);
+}
+.hero-card.intro {
+  animation-duration: 700ms;
+}
+.hc-slot {
+  animation: fadeUp 400ms ease-out both;
+  animation-delay: calc(700ms + var(--i, 0) * 50ms);
+}
+
+/* Hover: elevação leve e seta que desliza */
+@media (hover: hover) {
+  .service-card,
+  .review-card,
+  .hc-slot,
+  .kpi {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.2s ease;
+  }
+  .service-card:hover,
+  .review-card:hover,
+  .kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .hc-slot:hover {
+    transform: translateY(-2px);
+  }
+  .btn .icon-arrow {
+    transition: transform 0.25s ease;
+  }
+  .btn:hover:not(:disabled) .icon-arrow,
+  .bk-service:hover .bks-arrow {
+    transform: translateX(3px);
+  }
+  .bks-arrow {
+    transition: transform 0.25s ease;
+  }
+}
+
+/* Agendamento: cada etapa entra suavemente; confirmação com check desenhado */
+.step-anim {
+  animation: fadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.done-badge {
+  animation: popIn 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.check-draw {
+  stroke-dasharray: 24;
+  animation: drawCheck 450ms ease-out 250ms both;
+}
+.slot.selected,
+.day.selected {
+  animation: popIn 260ms ease-out;
+}
+
+/* Painel: selo de status e troca de visão */
+.status-pop {
+  animation: popIn 320ms ease-out;
+}
+.view-fade {
+  animation: viewFade 300ms ease-out both;
+}
+
+/* Acessibilidade: quem prefere menos movimento vê tudo estático */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }

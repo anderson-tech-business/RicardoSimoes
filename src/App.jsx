@@ -60,7 +60,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <Navbar mode={mode} onMode={switchMode} onBook={() => goBook()} />
-      <main id="conteudo">
+      <main id="conteudo" className="view-fade" key={mode}>
         {mode === 'cliente' ? (
           <>
             <Hero onBook={goBook} />

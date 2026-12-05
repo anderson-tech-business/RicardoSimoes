@@ -50,9 +50,9 @@ function clientMessage(a) {
   return `Olá, ${first}! Aqui é do ${SALON.name}. Passando para confirmar seu horário: ${s.name}, ${relativeDayLabel(a.date).toLowerCase()} (${longDate(a.date)}) às ${minToHHMM(a.start)}. Até lá! ✂️`;
 }
 
-function Kpi({ icon, label, value, sub, children }) {
+function Kpi({ icon, label, value, sub, children, index = 0 }) {
   return (
-    <div className="kpi reveal">
+    <div className="kpi reveal" style={{ '--i': index }}>
       <div className="kpi-top">
         <span className="kpi-icon">
           <Icon name={icon} size={18} />
@@ -77,7 +77,7 @@ function Bars({ rows, format }) {
             <span className="bar-value">{format(r)}</span>
           </div>
           <div className="bar-track" aria-hidden="true">
-            <div className="bar-fill" style={{ width: `${(r.value / max) * 100}%` }} />
+            <div className="bar-fill" style={{ transform: `scaleX(${r.value / max})` }} />
           </div>
         </li>
       ))}
@@ -236,18 +236,18 @@ export default function Dashboard({ onOpenClient }) {
 
         <div className="kpi-grid">
           <Kpi
-            icon="calendar"
+            icon="calendar" index={0}
             label={refIsToday ? 'Agendamentos hoje' : 'Agendamentos do dia'}
             value={kpi.dayCount}
             sub={`${kpi.dayDone} concluídos · ${kpi.dayOnline} marcados pelo site`}
           />
-          <Kpi icon="chart" label="Faturamento previsto" value={money(kpi.dayRevenue)} sub={`Semana: ${money(kpi.weekRevenue)} em ${kpi.weekCount} atendimentos`} />
-          <Kpi icon="clock" label="Taxa de ocupação" value={`${kpi.occupancy}%`} sub={`${CAPACITY} profissionais · ${minToHHMM(openMin(refDay)).replace(':', 'h')} às 19h`}>
+          <Kpi icon="chart" index={1} label="Faturamento previsto" value={money(kpi.dayRevenue)} sub={`Semana: ${money(kpi.weekRevenue)} em ${kpi.weekCount} atendimentos`} />
+          <Kpi icon="clock" index={2} label="Taxa de ocupação" value={`${kpi.occupancy}%`} sub={`${CAPACITY} profissionais · ${minToHHMM(openMin(refDay)).replace(':', 'h')} às 19h`}>
             <div className="meter" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={kpi.occupancy} aria-label="Ocupação do dia">
-              <div style={{ width: `${kpi.occupancy}%` }} />
+              <div style={{ transform: `scaleX(${kpi.occupancy / 100})` }} />
             </div>
           </Kpi>
-          <Kpi icon="bell" label="Lembretes ativos" value={kpi.reminders} sub={`${kpi.reminderPct}% dos próximos horários com lembrete 2h antes — menos faltas`} />
+          <Kpi icon="bell" index={3} label="Lembretes ativos" value={kpi.reminders} sub={`${kpi.reminderPct}% dos próximos horários com lembrete 2h antes — menos faltas`} />
         </div>
 
         <div className="dash-grid">
@@ -338,7 +338,7 @@ export default function Dashboard({ onOpenClient }) {
                               )}
                             </p>
                           </div>
-                          <span className={`badge appt-badge ${st.cls}`}>{st.label}</span>
+                          <span key={a.status} className={`badge appt-badge status-pop ${st.cls}`}>{st.label}</span>
                           <div className="appt-side">
                             <div className="appt-actions">
                               {a.status === 'confirmado' && (

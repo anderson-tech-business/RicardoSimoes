@@ -170,6 +170,7 @@ export default function Booking({ preset, onOpenPanel }) {
 
           <div className="booking-body">
             <div className="booking-main">
+              <div className="step-anim" key={step}>
               {step === 1 && (
                 <div className="bk-step">
                   <h3 className="bk-title">1. Qual serviço você deseja?</h3>
@@ -285,7 +286,9 @@ export default function Booking({ preset, onOpenPanel }) {
               {step === 4 && booked && service && (
                 <div className="bk-step bk-done">
                   <div className="done-badge" aria-hidden="true">
-                    <Icon name="check" size={28} />
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path className="check-draw" d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
                   </div>
                   <h3 className="bk-title">Horário confirmado, {booked.clientName.split(' ')[0]}!</h3>
                   <p className="done-sub">
@@ -327,6 +330,7 @@ export default function Booking({ preset, onOpenPanel }) {
                   </button>
                 </div>
               )}
+              </div>
             </div>
 
             <aside className="booking-summary" aria-label="Resumo do agendamento">

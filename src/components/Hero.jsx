@@ -26,24 +26,24 @@ export default function Hero({ onBook }) {
   return (
     <section className="hero" id="topo">
       <div className="container hero-grid">
-        <div className="hero-copy reveal">
-          <p className="eyebrow">Desde {SALON.since} · Centro de Mogi das Cruzes</p>
-          <h1>
+        <div className="hero-copy">
+          <p className="eyebrow intro" style={{ '--i': 0 }}>Desde {SALON.since} · Centro de Mogi das Cruzes</p>
+          <h1 className="intro" style={{ '--i': 1 }}>
             Referência em cabelo no coração de <em>Mogi das Cruzes</em>.
           </h1>
-          <p className="lead">
+          <p className="lead intro" style={{ '--i': 2 }}>
             Cortes, coloração, mechas e tratamentos com o cuidado de quem é nota 4,9 no Google. Agora você agenda online em
             menos de um minuto — sem esperar resposta no WhatsApp — e recebe o lembrete direto na agenda do celular.
           </p>
 
-          <a className="google-badge" href="#avaliacoes">
+          <a className="google-badge intro" style={{ '--i': 3 }} href="#avaliacoes">
             <GoogleG size={22} />
             <span className="gb-score">{SALON.rating.toLocaleString('pt-BR')}</span>
             <Stars size={14} />
             <span className="gb-count">{SALON.reviews} avaliações no Google</span>
           </a>
 
-          <div className="hero-ctas">
+          <div className="hero-ctas intro" style={{ '--i': 4 }}>
             <button className="btn btn-dark btn-lg" onClick={() => onBook()}>
               Agendar Agora <Icon name="arrow" size={18} />
             </button>
@@ -57,7 +57,7 @@ export default function Hero({ onBook }) {
             </a>
           </div>
 
-          <ul className="hero-points">
+          <ul className="hero-points intro" style={{ '--i': 5 }}>
             <li>
               <Icon name="clock" size={16} /> Ter. a sex. 09h30–19h · Sáb. 09h–19h
             </li>
@@ -70,7 +70,7 @@ export default function Hero({ onBook }) {
           </ul>
         </div>
 
-        <aside className="hero-card reveal" aria-label="Próximos horários livres">
+        <aside className="hero-card intro" style={{ '--i': 6 }} aria-label="Próximos horários livres">
           <div className="hc-head">
             <span className="live-dot" aria-hidden="true" /> Agenda ao vivo
           </div>
@@ -80,8 +80,8 @@ export default function Hero({ onBook }) {
           </p>
           <div className="hc-slots">
             {nextSlots.length === 0 && <p className="muted">Agenda cheia nos próximos dias — chame no WhatsApp.</p>}
-            {nextSlots.map((s) => (
-              <button key={`${s.date}-${s.start}`} className="hc-slot" onClick={() => onBook({ serviceId: FEATURED, date: s.date, start: s.start })}>
+            {nextSlots.map((s, i) => (
+              <button key={`${s.date}-${s.start}`} className="hc-slot" style={{ '--i': i }} onClick={() => onBook({ serviceId: FEATURED, date: s.date, start: s.start })}>
                 <span>{relativeDayLabel(s.date)}</span>
                 <strong>{minToHHMM(s.start)}</strong>
               </button>

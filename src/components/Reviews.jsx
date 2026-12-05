@@ -25,8 +25,8 @@ export default function Reviews() {
         </div>
 
         <div className="review-grid">
-          {REVIEWS.map((r) => (
-            <figure className="review-card reveal" key={r.name}>
+          {REVIEWS.map((r, i) => (
+            <figure className="review-card reveal" style={{ '--i': i }} key={r.name}>
               <div className="rc-top">
                 <Stars size={14} />
                 <span className="rc-when">{r.when}</span>
