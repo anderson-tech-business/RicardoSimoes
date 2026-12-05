@@ -219,7 +219,7 @@ export default function Dashboard({ onOpenClient }) {
           </div>
           <div className="dash-head-actions">
             <button className="btn btn-outline btn-sm" onClick={onOpenClient}>
-              <Icon name="user" size={16} /> Testar como cliente
+              <Icon name="user" size={16} /> Testar agendamento como cliente
             </button>
             <button className="btn btn-ghost btn-sm" onClick={confirmReset}>
               <Icon name="refresh" size={16} /> Restaurar demo

@@ -161,7 +161,7 @@ export default function Booking({ preset, onOpenPanel }) {
       <div className="container">
         <div className="section-head reveal">
           <p className="eyebrow">Agendamento online</p>
-          <h2>Escolha, confirme e pronto: o lembrete já vai para o seu celular</h2>
+          <h1 className="booking-h1">Escolha, confirme e pronto: o lembrete já vai para o seu celular</h1>
           <p className="section-sub">Sem troca de mensagens. Horários atualizados em tempo real com a agenda do salão.</p>
         </div>
 

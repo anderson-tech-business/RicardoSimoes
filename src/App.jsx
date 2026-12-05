@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useReveal } from './lib/ui.jsx';
 import { useStore } from './lib/store.jsx';
+import { readView, pushView } from './lib/router.js';
+import { serviceById } from './lib/data.js';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
@@ -13,42 +15,48 @@ import Footer from './components/Footer.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import Toast from './components/Toast.jsx';
 import MobileBar from './components/MobileBar.jsx';
+import BookingIntro from './components/BookingIntro.jsx';
 
-const readMode = () => (new URLSearchParams(window.location.search).get('modo') === 'painel' ? 'painel' : 'cliente');
+// Link direto com serviço escolhido: /agendar?servico=balayage
+const presetFromUrl = () => {
+  const id = new URLSearchParams(window.location.search).get('servico');
+  return id && serviceById(id) ? { serviceId: id, nonce: Date.now() } : null;
+};
 
 export default function App() {
-  const [mode, setMode] = useState(readMode);
-  const [preset, setPreset] = useState(null);
+  const [view, setView] = useState(readView);
+  const [preset, setPreset] = useState(presetFromUrl);
   const [toast, setToast] = useState(null);
   const { lastBookingId } = useStore();
   useReveal();
 
-  const switchMode = useCallback((next) => {
-    setMode(next);
-    const url = new URL(window.location.href);
-    if (next === 'painel') url.searchParams.set('modo', 'painel');
-    else url.searchParams.delete('modo');
-    url.hash = '';
-    window.history.replaceState(null, '', url);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+  const navigate = useCallback((next, hash = '') => {
+    setView(next);
+    pushView(next, hash);
+    if (hash) {
+      requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })));
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }, []);
 
   useEffect(() => {
-    const onPop = () => setMode(readMode());
+    if (window.location.search.includes('modo=painel')) window.history.replaceState(null, '', '/painel');
+    const onPop = () => {
+      setView(readView());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Abre o agendamento já com serviço (e opcionalmente data/horário) escolhidos.
+  // Abre a tela de agendamento já com serviço (e opcionalmente data/horário) escolhidos.
   const goBook = useCallback(
     (sel = {}) => {
-      if (mode !== 'cliente') switchMode('cliente');
       setPreset({ ...sel, nonce: Date.now() });
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => document.getElementById('agendar')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-      );
+      navigate('agendar');
     },
-    [mode, switchMode]
+    [navigate]
   );
 
   useEffect(() => {
@@ -58,33 +66,39 @@ export default function App() {
     return () => clearTimeout(t);
   }, [lastBookingId]);
 
+  const isClient = view !== 'painel';
+
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <Navbar mode={mode} onMode={switchMode} onBook={() => goBook()} />
-      <main id="conteudo" className="view-fade" key={mode}>
-        {mode === 'cliente' ? (
+      <Navbar view={view} onNavigate={navigate} onBook={() => goBook()} />
+      <main id="conteudo" className="view-fade" key={view}>
+        {view === 'site' && (
           <>
             <Hero onBook={goBook} />
             <Services onBook={goBook} />
             <Gallery onBook={goBook} />
-            <Booking preset={preset} onOpenPanel={() => switchMode('painel')} />
             <Ambiente />
             <Reviews />
             <Location />
           </>
-        ) : (
-          <Dashboard onOpenClient={() => switchMode('cliente')} />
         )}
+        {view === 'agendar' && (
+          <>
+            <BookingIntro onBack={() => navigate('site')} />
+            <Booking preset={preset} onOpenPanel={() => navigate('painel')} />
+          </>
+        )}
+        {view === 'painel' && <Dashboard onOpenClient={() => navigate('agendar')} />}
       </main>
-      <Footer mode={mode} onMode={switchMode} onBook={() => goBook()} />
-      {mode === 'cliente' && <MobileBar onBook={() => goBook()} />}
-      {toast && mode === 'cliente' && (
+      <Footer view={view} onNavigate={navigate} onBook={() => goBook()} />
+      {view === 'site' && <MobileBar onBook={() => goBook()} />}
+      {toast && isClient && (
         <Toast
           onClose={() => setToast(null)}
           onAction={() => {
             setToast(null);
-            switchMode('painel');
+            navigate('painel');
           }}
         />
       )}

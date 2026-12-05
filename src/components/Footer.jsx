@@ -2,7 +2,8 @@ import { SALON } from '../lib/data.js';
 import { waLink } from '../lib/calendar.js';
 import { Icon } from '../lib/ui.jsx';
 
-export default function Footer({ mode, onMode, onBook }) {
+export default function Footer({ view, onNavigate, onBook }) {
+  const isPanel = view === 'painel';
   return (
     <footer className="footer">
       <div className="container footer-grid">
@@ -21,8 +22,8 @@ export default function Footer({ mode, onMode, onBook }) {
           <a href={waLink(SALON.whatsappNumber)} target="_blank" rel="noopener noreferrer">
             WhatsApp {SALON.whatsappDisplay}
           </a>
-          <button className="link-btn light admin-link" onClick={() => onMode(mode === 'painel' ? 'cliente' : 'painel')}>
-            <Icon name="lock" size={14} /> {mode === 'painel' ? 'Voltar ao site do cliente' : 'Área do Salão / Painel Admin'}
+          <button className="link-btn light admin-link" onClick={() => onNavigate(isPanel ? 'site' : 'painel')}>
+            <Icon name="lock" size={14} /> {isPanel ? 'Voltar ao site do cliente' : 'Área do Salão / Painel Admin'}
           </button>
         </div>
       </div>

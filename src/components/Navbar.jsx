@@ -13,12 +13,35 @@ export function ModeSwitch({ mode, onMode, compact = false }) {
   );
 }
 
-export default function Navbar({ mode, onMode, onBook }) {
+const LINKS = [
+  ['#servicos', 'Serviços'],
+  ['#galeria', 'Inspirações'],
+  ['#salao', 'O Salão'],
+  ['#avaliacoes', 'Avaliações'],
+  ['#localizacao', 'Localização'],
+];
+
+export default function Navbar({ view, onNavigate, onBook }) {
   const ref = useScrolled();
+  const mode = view === 'painel' ? 'painel' : 'cliente';
+  // Fora da landing, os links voltam ao site e rolam até a seção.
+  const goSection = (e, hash) => {
+    if (view !== 'site') {
+      e.preventDefault();
+      onNavigate('site', hash);
+    }
+  };
   return (
     <header className="navbar" ref={ref}>
       <div className="container nav-inner">
-        <a className="brand" href="#topo" onClick={() => mode !== 'cliente' && onMode('cliente')}>
+        <a
+          className="brand"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('site');
+          }}
+        >
           <span className="brand-mark" aria-hidden="true">RS</span>
           <span className="brand-text">
             Ricardo Simões
@@ -27,16 +50,16 @@ export default function Navbar({ mode, onMode, onBook }) {
         </a>
         {mode === 'cliente' && (
           <nav className="nav-links" aria-label="Seções">
-            <a href="#servicos">Serviços</a>
-            <a href="#galeria">Inspirações</a>
-            <a href="#salao">O Salão</a>
-            <a href="#avaliacoes">Avaliações</a>
-            <a href="#localizacao">Localização</a>
+            {LINKS.map(([hash, label]) => (
+              <a key={hash} href={`/${hash}`} onClick={(e) => goSection(e, hash)}>
+                {label}
+              </a>
+            ))}
           </nav>
         )}
         <div className="nav-actions">
-          <ModeSwitch mode={mode} onMode={onMode} />
-          {mode === 'cliente' && (
+          <ModeSwitch mode={mode} onMode={(m) => onNavigate(m === 'painel' ? 'painel' : 'site')} />
+          {view === 'site' && (
             <button className="btn btn-dark btn-sm nav-cta" onClick={onBook}>
               Agendar Horário
             </button>
